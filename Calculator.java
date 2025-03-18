@@ -1,27 +1,26 @@
-// Eric and Prabhav
+// Calculator.java
 
+// Import statements allow us to use classes and other types from other packages
+import javax.swing.*; // This is for the Swing components (JFrame, JTextField, JButton, JPanel)
+import java.awt.*; // This is for the AWT components (Color, Font, BorderLayout, GridLayout)
+import java.awt.event.ActionEvent; // This is for handling events (ActionEvent)
+import java.awt.event.ActionListener; // This is for handling events (ActionListener)
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.math.BigInteger;
-
-
+// The Calculator class extends JFrame and implements ActionListener
 public class Calculator extends JFrame implements ActionListener {
     // Class variables for the calculator's interface and state
-    private JTextField textField; // Displays input and results
-    private JButton[] numberButtons; // Buttons for digits 0-9
-    private JButton[] functionButtons; // Buttons for operations
-    private JPanel panel; // Panel to hold the buttons
+    protected JTextField textField; // Displays input and results
+    protected JButton[] numberButtons; // Buttons for digits 0-9
+    protected JButton[] functionButtons; // Buttons for operations
+    protected JPanel panel; // Panel to hold the buttons
 
-    private double num1 = 0, num2 = 0, result = 0; // Variables for calculations
-    private char operator; // Stores the current operation
+    protected double num1 = 0, num2 = 0, result = 0; // Variables for calculations
+    protected char operator; // Stores the current operation
 
     // Constructor sets up the calculator's interface
     public Calculator() {
         // Set up the window
-        setTitle("Skibbidy Calculator");
+        setTitle("Default Calculator");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
 
@@ -33,7 +32,7 @@ public class Calculator extends JFrame implements ActionListener {
 
         // Set up the panel for the buttons
         panel = new JPanel();
-        panel.setLayout(new GridLayout(5, 4, 10, 10)); // Added gaps between buttons
+        panel.setLayout(new GridLayout(4, 5, 20, 20)); // Added gaps between buttons
 
         // Create number buttons and add them to the panel
         numberButtons = new JButton[10];
@@ -46,7 +45,7 @@ public class Calculator extends JFrame implements ActionListener {
 
         // Create function buttons and add them to the panel
         functionButtons = new JButton[8];
-        String[] functions = { "+", "-", "*", "/", "=", "C", "!", "sqrt" };
+        String[] functions = { "+", "-", "*", "/", "=", "C", "!", "√" }; // Changed "sqrt" to "√"
         for (int i = 0; i < functionButtons.length; i++) {
             functionButtons[i] = new JButton(functions[i]);
             functionButtons[i].addActionListener(this);
@@ -90,14 +89,14 @@ public class Calculator extends JFrame implements ActionListener {
         } else if (buttonText.equals("!")) { // Factorial button
             int number = Integer.parseInt(textField.getText());
             textField.setText(String.valueOf(factorial(number)));
-        } else if (buttonText.equals("sqrt")) { // Square root button
+        } else if (buttonText.equals("√")) { // Square root button
             double number = Double.parseDouble(textField.getText());
             textField.setText(String.valueOf(squareRoot(number)));
         }
     }
 
     // Performs a calculation
-    private double calculate(double num1, double num2, char operator) {
+    protected double calculate(double num1, double num2, char operator) {
         switch (operator) {
             case '+':
                 return num1 + num2;
@@ -113,7 +112,7 @@ public class Calculator extends JFrame implements ActionListener {
     }
 
     // Calculates a factorial
-    private long factorial(int number) {
+    protected long factorial(int number) {
         long result = 1;
         for (int factor = 2; factor <= number; factor++) {
             result *= factor;
@@ -122,8 +121,7 @@ public class Calculator extends JFrame implements ActionListener {
     }
 
     // Calculates a square root
-    private double squareRoot(double number) {
+    protected double squareRoot(double number) {
         return Math.sqrt(number);
     }
-
 }
